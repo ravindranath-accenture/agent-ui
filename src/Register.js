@@ -21,60 +21,89 @@ function Register() {
       return;
     }
     
+    // Check if username already exists
+    const users = JSON.parse(localStorage.getItem('users') || '{}');
+    if (users[username]) {
+      setError('Username already exists');
+      return;
+    }
+    
+    // Store user details in localStorage
+    users[username] = password;
+    localStorage.setItem('users', JSON.stringify(users));
+    
     setError('');
-    console.log('Register submitted with:', { username, password });
-    // TODO: Add registration logic here
+    alert('Registration successful!');
+    // Clear form
+    setUsername('');
+    setPassword('');
+    setConfirmPassword('');
   };
 
   return (
     <div className="register-container">
-      <div className="register-box">
-        <h1>Register</h1>
-        {error && <div className="error-message">{error}</div>}
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="username">Username</label>
-            <input
-              type="text"
-              id="username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="Enter your username"
-              required
-            />
-          </div>
+      <div className="register-content">
+        <div className="register-image-section">
+          <img 
+            src="https://img.freepik.com/free-vector/ai-robot-concept-illustration_114360-9710.jpg" 
+            alt="Agentic Bot" 
+            className="register-bot-image"
+          />
+        </div>
+        <div className="register-form-section">
+          <div className="register-box">
+            <div className="page-title">
+              <h2>Create Account</h2>
+              <p>Join us and start your journey</p>
+            </div>
+            <h1>Register</h1>
+            {error && <div className="error-message">{error}</div>}
+            <form onSubmit={handleSubmit}>
+              <div className="form-group">
+                <label htmlFor="username">Username</label>
+                <input
+                  type="text"
+                  id="username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Enter your username"
+                  required
+                />
+              </div>
 
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              required
-            />
-          </div>
+              <div className="form-group">
+                <label htmlFor="password">Password</label>
+                <input
+                  type="password"
+                  id="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  required
+                />
+              </div>
 
-          <div className="form-group">
-            <label htmlFor="confirmPassword">Confirm Password</label>
-            <input
-              type="password"
-              id="confirmPassword"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Confirm your password"
-              required
-            />
-          </div>
+              <div className="form-group">
+                <label htmlFor="confirmPassword">Confirm Password</label>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Confirm your password"
+                  required
+                />
+              </div>
 
-          <button type="submit" className="submit-btn">
-            Submit
-          </button>
-        </form>
-        
-        <div className="login-link">
-          <p>Already have an account? <Link to="/login" className="link-btn">Login here</Link></p>
+              <button type="submit" className="submit-btn">
+                Submit
+              </button>
+            </form>
+            
+            <div className="login-link">
+              <p>Already have an account? <Link to="/login" className="link-btn">Login here</Link></p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
